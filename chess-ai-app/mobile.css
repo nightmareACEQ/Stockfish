@@ -1,0 +1,60 @@
+/* Phone-first touch layout and safe-area handling */
+:root { --safe-bottom: env(safe-area-inset-bottom, 0px); }
+button, select, input, textarea { touch-action: manipulation; }
+.btn, .tab, .palette button, .elo-presets button, .presets button { min-height: 44px; }
+.sq { -webkit-tap-highlight-color: transparent; }
+.install-app { border-color: #36d9a1; color: #91ffd5; }
+.install-app.install-ready { background: #00b883; color: #07160f; border-color: transparent; }
+@media (max-width: 700px) {
+  body { padding-bottom: calc(12px + var(--safe-bottom)); background: #0c1117; }
+  .topbar { padding: 8px 12px; gap: 8px; background: rgba(12,17,23,.96); }
+  .logo { width: 40px; height: 40px; font-size: 24px; border-radius: 11px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand h1 { font-size: 16px; letter-spacing: .08em; }
+  .brand p { font-size: 10px; }
+  .top-actions { gap: 5px; }
+  .top-actions .engine-status { max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; padding: 6px 7px; }
+  .top-actions #helpBtn { display: none; }
+  .top-actions .btn { padding: 7px 9px; font-size: 11px; min-height: 40px; }
+  .layout { display: flex; flex-direction: column; gap: 12px; padding: 10px; width: 100%; }
+  .board-col, .panel-col { width: 100%; }
+  .board-col { display: flex; flex-direction: column; }
+  .panel-col { gap: 10px; }
+  .player-bar { margin: 4px 0; padding: 6px 8px; border-radius: 12px; background: #151e27; }
+  .player-info { min-width: 88px; }
+  .captured { font-size: 15px; }
+  .board-wrap { gap: 6px; }
+  .eval-bar-wrap { width: 22px; gap: 3px; }
+  .eval-bar { width: 16px; min-height: 0; }
+  .eval-num { font-size: 10px; padding: 3px 4px; }
+  .board-outer { width: calc(100vw - 54px); max-width: min(620px, calc(100vw - 54px)); flex: 0 0 auto; }
+  .board { border-radius: 7px; }
+  .sq { font-size: clamp(30px, 10vw, 54px); }
+  .sq .coord { font-size: 8px; }
+  .board-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+  .board-controls .btn { padding: 8px 4px; font-size: 11px; white-space: nowrap; }
+  .board-controls #engineMoveBtn { grid-column: span 2; }
+  .status-line { padding: 8px; font-size: 12px; background: #151e27; }
+  .eval-panel { margin-top: 8px; padding: 10px; }
+  .card { padding: 12px; border-radius: 14px; border-color: #263440; background: linear-gradient(160deg,#17212b,#121920); box-shadow: 0 8px 26px rgba(0,0,0,.18); }
+  .elo-settings { grid-template-columns: 1fr; }
+  .elo-settings label { font-size: 13px; }
+  select, textarea { font-size: 16px; }
+  .tabs { overflow-x: auto; gap: 5px; padding-bottom: 3px; }
+  .tab { flex: 0 0 auto; white-space: nowrap; padding: 9px 12px; }
+  .move-list { max-height: 200px; }
+  .row { flex-wrap: wrap; }
+  .row > button { flex: 1 1 auto; }
+  .row label { flex: 1 1 130px; }
+  .image-stage { touch-action: manipulation; }
+  .drop-zone { padding: 14px 8px; }
+  .modal { padding: 10px; }
+  .modal-box { max-height: calc(100dvh - 20px - var(--safe-bottom)); overflow: auto; padding: 18px; }
+  .toast { bottom: calc(12px + var(--safe-bottom)); max-width: calc(100vw - 28px); text-align: center; }
+}
+@media (max-width: 380px) {
+  .brand p { display: none; }
+  .top-actions .engine-status { max-width: 90px; }
+  .board-outer { width: calc(100vw - 48px); max-width: calc(100vw - 48px); }
+  .board-controls .btn { font-size: 10px; }
+}
