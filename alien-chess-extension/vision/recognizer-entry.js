@@ -1,9 +1,11 @@
-import { createRecognizer, resolveOrientation, placementToFen } from '@scoriiu/fenshot';
+import { createRecognizer } from './fenshot/recognize.js';
+import { resolveOrientation } from './fenshot/fen.js';
+import { placementToFen } from './fenshot/compose.js';
 // Fenshot's browser canvas path also runs in this dedicated extension worker.
 if (typeof document === 'undefined' && typeof OffscreenCanvas !== 'undefined') globalThis.document = {createElement: name => name === 'canvas' ? new OffscreenCanvas(1, 1) : null};
 let recognizer = null;
 function getRecognizer(data) {
-  if (!recognizer) recognizer = createRecognizer({ modelUrl: data.modelUrl, wasmPaths: data.wasmPaths });
+  if (!recognizer) recognizer = createRecognizer({ modelUrl: data.modelUrl, wasmPaths: { 'ort-wasm-simd.wasm': `${data.wasmPaths}ort-wasm-simd.wasm` } });
   return recognizer;
 }
 self.onmessage = async ({ data }) => {

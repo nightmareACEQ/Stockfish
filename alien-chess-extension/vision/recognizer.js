@@ -2406,7 +2406,7 @@
     }
   });
 
-  // node_modules/@scoriiu/fenshot/dist/detect.js
+  // ../../home/user/Stockfish/alien-chess-extension/vision/fenshot/detect.js
   var PEAK_KEEP_RATIO = 0.2;
   var MIN_SEQ_LEN = 7;
   var ERR_PX = 5;
@@ -2868,7 +2868,7 @@
     return best ? repairParity(img, best) : null;
   }
 
-  // node_modules/@scoriiu/fenshot/dist/tiles.js
+  // ../../home/user/Stockfish/alien-chess-extension/vision/fenshot/tiles.js
   var BOARD_PX = 256;
   var TILE_PX = 32;
   var TILE_INPUT_SIZE = TILE_PX * TILE_PX;
@@ -2926,7 +2926,7 @@
     return { data, width, height };
   }
 
-  // node_modules/@scoriiu/fenshot/dist/fen.js
+  // ../../home/user/Stockfish/alien-chess-extension/vision/fenshot/fen.js
   var LABELS = "1KQRBNPkqrbnp";
   function probsToPlacement(probs) {
     const names = [];
@@ -2991,7 +2991,7 @@
     return { placement, orientation: "white" };
   }
 
-  // node_modules/@scoriiu/fenshot/dist/recognize.js
+  // ../../home/user/Stockfish/alien-chess-extension/vision/fenshot/recognize.js
   var CONFIDENCE_FLOOR = 0.7;
   var MAX_DETECT_DIM = 1600;
   function imageToGray(img) {
@@ -3104,6 +3104,7 @@
       if (!ortPromise) {
         ortPromise = Promise.resolve().then(() => (init_ort_wasm_min(), ort_wasm_min_exports)).then((ort) => {
           ort.env.wasm.wasmPaths = options.wasmPaths;
+          ort.env.wasm.numThreads = 1;
           return ort;
         });
       }
@@ -3138,7 +3139,7 @@
     };
   }
 
-  // node_modules/@scoriiu/fenshot/dist/compose.js
+  // ../../home/user/Stockfish/alien-chess-extension/vision/fenshot/compose.js
   function expandRank(rank) {
     return rank.replace(/\d/g, (d) => ".".repeat(Number(d)));
   }
@@ -3171,7 +3172,7 @@
   if (typeof document === "undefined" && typeof OffscreenCanvas !== "undefined") globalThis.document = { createElement: (name) => name === "canvas" ? new OffscreenCanvas(1, 1) : null };
   var recognizer = null;
   function getRecognizer(data) {
-    if (!recognizer) recognizer = createRecognizer({ modelUrl: data.modelUrl, wasmPaths: data.wasmPaths });
+    if (!recognizer) recognizer = createRecognizer({ modelUrl: data.modelUrl, wasmPaths: { "ort-wasm-simd.wasm": `${data.wasmPaths}ort-wasm-simd.wasm` } });
     return recognizer;
   }
   self.onmessage = async ({ data }) => {
