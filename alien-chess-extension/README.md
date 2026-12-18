@@ -18,8 +18,8 @@ The previous v1 folder should be removed/replaced before installing v2. Standard
 - `content/site-content.js`: throttled DOM observation, deduplication, diagnostics, orientation, FEN tracking.
 - `core/board-model.js`: position validation, FEN placement conversion, and legal-move transition matching.
 - `engine/`: Stockfish 19 Lite single-threaded WebAssembly worker and `uci-client.js` UCI/session parser.
-- `vision/`: MIT-licensed Fenshot CNN + ONNX Runtime Web, used on a user-triggered launch screenshot when DOM extraction cannot produce a position.
-- `workspace/`: responsive analysis dashboard with MultiPV, evaluation graph, candidate lines, variation board, engine controls, and manual FEN recovery.
+- `vision/`: MIT-licensed Fenshot CNN + ONNX Runtime Web, used for local screenshot recognition while the analysis side panel is open if DOM extraction cannot produce a position.
+- `workspace/`: responsive analysis dashboard with MultiPV, evaluation graph, candidate lines, variation board, engine controls, manual FEN recovery, and an in-page best-move arrow overlay.
 - `tests/`: Node built-in tests (`npm test`).
 
 ## Recognition and known limits
@@ -28,7 +28,7 @@ Chess.com, Lichess, ChessArena, and Immortal each have an adapter module and sep
 
 The screenshot fallback captures the visible source tab when the user opens ALIEN CHESS, then repeats local board detection while the source tab remains active and the panel is open if DOM recognition is still unavailable. It is CPU intensive and loads its local model/runtime only when needed. The UI labels this fallback; images stay on-device. It pauses when the user switches away from the source tab. It can read 2D chessboard screenshots; a low-confidence scan is not analyzed until the user explicitly accepts it. A screenshot does not contain move history, so castling/en-passant rights are conservative estimates unless the site exposes a complete FEN. While a DOM-recognized board is available, move-by-move updates are tracked by matching each observed board against legal chess moves; if multiple moves were missed, the extension explicitly reports a history rebase and resets unknown rights.
 
-The extension cannot recognize pieces if a site renders the board in a protected/closed canvas inaccessible to the adapter and the one-shot screenshot scan fails. It reports that failure instead of guessing. No credentials, screenshots, positions, or analysis are sent to a remote service.
+The extension cannot recognize pieces if a site renders the board in a protected/closed canvas inaccessible to the adapter and the local screenshot scan fails. It reports that failure instead of guessing. No credentials, screenshots, positions, or analysis are sent to a remote service.
 
 ## Tests
 

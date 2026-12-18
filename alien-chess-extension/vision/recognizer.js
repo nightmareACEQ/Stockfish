@@ -3182,6 +3182,10 @@
     }
     if (data?.type !== "recognize") return;
     try {
+      const wasmUrl = data.wasmPaths + "ort-wasm-simd.wasm";
+      const wasmCheck = await fetch(wasmUrl, { cache: "force-cache" });
+      if (!wasmCheck.ok) throw new Error(`ONNX WebAssembly fetch returned HTTP ${wasmCheck.status}: ${wasmUrl}`);
+      await wasmCheck.arrayBuffer();
       const engine = getRecognizer(data);
       const blob = new Blob([data.bytes], { type: data.mime || "image/jpeg" });
       const scan = await engine.recognize(blob);
@@ -3191,7 +3195,7 @@
       }
       const oriented = resolveOrientation(scan.placement), placement = oriented.placement || scan.placement;
       const fen = placementToFen(placement, data.turn || "w");
-      self.postMessage({ type: "result", id: data.id, ok: true, fen, placement, orientation: oriented.orientation || "white", reliable: scan.reliable, meanConfidence: scan.meanConfidence, minConfidence: scan.minConfidence, corners: scan.corners });
+      self.postMessage({ type: "result", id: data.id, ok: true, fen, placement, orientation: oriented.orientation || "white", reliable: scan.reliable, meanConfidence: scan.meanConfidence, minConfidence: scan.minConfidence, corners: scan.corners, frame: scan.frame });
     } catch (error) {
       self.postMessage({ type: "result", id: data.id, ok: false, reason: error?.message || String(error) });
     }
