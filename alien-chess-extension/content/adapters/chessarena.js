@@ -1,0 +1,1 @@
+(function(root){root.AlienAdapters.chessarena={id:'chessarena',label:'ChessArena',matches:h=>h==='chessarena.com'||h.endsWith('.chessarena.com'),selectors:['chess-board','[data-board]','.chessboard','.chess-board','[class*="board-container"]']};})(globalThis);

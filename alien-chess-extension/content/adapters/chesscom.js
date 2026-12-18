@@ -1,0 +1,1 @@
+(function(root){root.AlienAdapters.chesscom={id:'chesscom',label:'Chess.com',matches:h=>h==='chess.com'||h.endsWith('.chess.com'),selectors:['wc-chess-board','chess-board','.board-layout-chessboard chess-board','.board-layout-chessboard']};})(globalThis);

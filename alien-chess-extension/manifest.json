@@ -1,17 +1,31 @@
 {
   "manifest_version": 3,
   "name": "ALIEN CHESS",
-  "version": "1.0.1",
-  "description": "A chess study companion: review positions, explore lines, and tune engine strength from 300 to 4000 Elo.",
-  "permissions": ["tabs", "storage"],
-  "host_permissions": [
-    "https://www.chess.com/*", "https://*.chess.com/*",
-    "https://lichess.org/*", "https://*.lichess.org/*"
-  ],
-  "action": { "default_title": "ALIEN CHESS", "default_popup": "popup.html" },
+  "version": "2.0.0",
+  "description": "Live chessboard recognition and a local Stockfish analysis workspace.",
+  "icons": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"}, 
+  "minimum_chrome_version": "114",
+  "permissions": ["activeTab", "storage", "tabs", "sidePanel"],
+  "action": { "default_title": "ALIEN CHESS", "default_popup": "popup.html", "default_icon": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png"} },
+  "side_panel": { "default_path": "workspace/index.html" },
+  "background": { "service_worker": "background/service-worker.js" },
   "content_scripts": [{
-    "matches": ["https://www.chess.com/*", "https://*.chess.com/*", "https://lichess.org/*", "https://*.lichess.org/*"],
-    "js": ["site-review.js"],
+    "matches": [
+      "https://www.chess.com/*", "https://*.chess.com/*",
+      "https://lichess.org/*", "https://*.lichess.org/*",
+      "https://*.chessarena.com/*", "https://chessarena.com/*",
+      "https://*.immortal.game/*", "https://immortal.game/*"
+    ],
+    "js": [
+      "app/lib/chess.js",
+      "core/board-model.js",
+      "content/adapters/base.js",
+      "content/adapters/chesscom.js",
+      "content/adapters/lichess.js",
+      "content/adapters/chessarena.js",
+      "content/adapters/immortal.js",
+      "content/site-content.js"
+    ],
     "run_at": "document_idle"
   }],
   "content_security_policy": {

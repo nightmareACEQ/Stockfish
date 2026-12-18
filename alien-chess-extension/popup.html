@@ -1,15 +1,7 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALIEN CHESS</title><link rel="stylesheet" href="popup.css"></head>
-<body>
-  <header><div class="mark">♞</div><div><b>ALIEN CHESS</b><small>YOUR CHESS STUDY COMPANION</small></div><span class="live"><i></i> READY</span></header>
-  <main>
-    <section class="hero"><div class="eyebrow">ANALYZE A POSITION</div><h1>Find your next<br><em>best move.</em></h1><p>Study positions from Chess.com or Lichess. Tune the engine from 300 Elo up to Alien strength.</p></section>
-    <label for="position">Paste a FEN or PGN</label>
-    <textarea id="position" rows="3" placeholder="Paste a position or game…"></textarea>
-    <button id="analyze" class="primary">Open analysis <span>↗</span></button>
-    <button id="current" class="secondary">Analyze review position from this tab</button>
-    <div id="message" role="status"></div>
-    <div class="features"><span>300–4000 Elo</span><span>Stockfish engine</span><span>Image & FEN setup</span></div>
-    <footer>For study and post-game review. Follow your chess platform’s rules during live games.</footer>
-  </main><script src="popup.js"></script>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALIEN CHESS</title><link rel="stylesheet" href="popup.css"></head><body>
+<header><span class="mark">A</span><div><b>ALIEN CHESS</b><small>LIVE ANALYSIS WORKSPACE</small></div><span class="ready"><i></i> READY</span></header>
+<main><div class="eyebrow">LOCAL · REAL-TIME · USER CONTROLLED</div><h1>Analyze the<br>position on this tab.</h1><p class="intro">Reads supported chessboards automatically. If site markup is unavailable, the visible tab is scanned locally while this panel is open. No screenshots leave your device.</p>
+<div class="notice"><b>Analysis only</b><span>No moves are submitted. Follow the platform’s rules while playing.</span></div>
+<button id="launch" class="primary">Open analysis workspace <span>↗</span></button><div id="status" aria-live="polite"></div>
+<div class="foot"><span>Chess.com</span><span>Lichess</span><span>ChessArena</span><span>Immortal</span></div>
+</main><script src="popup.js"></script></body></html>

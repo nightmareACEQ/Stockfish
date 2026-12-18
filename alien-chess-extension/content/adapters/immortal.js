@@ -1,0 +1,1 @@
+(function(root){root.AlienAdapters.immortal={id:'immortal',label:'Immortal',matches:h=>h==='immortal.game'||h.endsWith('.immortal.game'),selectors:['chess-board','[data-board]','.chessboard','.chess-board','canvas[class*="board"]']};})(globalThis);
