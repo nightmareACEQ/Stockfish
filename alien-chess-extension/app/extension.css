@@ -1,0 +1,3 @@
+/* Extension-specific page details: this opens in a full tab, not toolbar popup. */
+.install-app { display:none!important; }
+.topbar #helpBtn { display:inline-flex; }
