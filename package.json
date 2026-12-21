@@ -1,0 +1,22 @@
+{
+  "name": "gambit-chess-coach",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A classic, premium chess analysis and coaching workspace powered by Stockfish.",
+  "scripts": {
+    "prepare:engine": "node scripts/prepare-engine.mjs",
+    "predev": "npm run prepare:engine",
+    "dev": "vite --host 0.0.0.0",
+    "prebuild": "npm run prepare:engine",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "stockfish": "19.0.2"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}

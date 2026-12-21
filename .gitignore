@@ -21,3 +21,9 @@ tsan.supp
 __pycache__/
 tests/syzygy
 tests/bench_tmp.epd
+
+# Browser coach workspace
+node_modules/
+dist/
+public/engine/
+.vite/
